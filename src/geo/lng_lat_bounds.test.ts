@@ -111,6 +111,18 @@ describe('LngLatBounds', () => {
         expect(bounds1.getEast()).toBe(20);
     });
 
+    test('extend with a pair of object corners', () => {
+        const bounds = new LngLatBounds([0, 0], [10, 10]);
+        bounds.extend([{lng: -5, lat: 2}, {lon: 8, lat: 15}]);
+        expect(bounds.toArray()).toEqual([[-5, 0], [10, 15]]);
+    });
+
+    test('extend with mixed corner formats', () => {
+        const bounds = new LngLatBounds();
+        bounds.extend([new LngLat(-5, 2), [8, 15]]);
+        expect(bounds.toArray()).toEqual([[-5, 2], [8, 15]]);
+    });
+
     test('extend with null', () => {
         const bounds = new LngLatBounds([0, 0], [10, 10]);
 

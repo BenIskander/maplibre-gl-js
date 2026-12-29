@@ -122,7 +122,7 @@ export class LngLatBounds {
 
         } else {
             if (Array.isArray(obj)) {
-                if (obj.length === 4 || (obj as any[]).every(Array.isArray)) {
+                if (obj.length === 4 || obj.every(corner => typeof corner === 'object' && corner !== null)) {
                     const lngLatBoundsObj = (obj as any as LngLatBoundsLike);
                     return this.extend(LngLatBounds.convert(lngLatBoundsObj));
                 } else {
